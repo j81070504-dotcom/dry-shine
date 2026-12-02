@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Dry Shine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rajdhani:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:#0A0A0F;color:#11131C;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    h1{font-family:'Rajdhani',sans-serif;font-weight:700;font-style:italic;font-size:2.2rem;margin-top:10px}
+    .gradient-text{background:linear-gradient(90deg,#1E90FF,#FFD400);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .card{width:100%;max-width:420px;background:#FFF;border-radius:16px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    .pill{display:inline-flex;padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(30,144,255,.12);color:#1E90FF;text-transform:uppercase}
+    .group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    label{font-size:.86rem;font-weight:600}
+    input{min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid #E2E7F0;font-family:inherit;font-size:.94rem;width:100%}
+    input:focus{outline:none;border-color:#1E90FF}
+    .btn{width:100%;min-height:48px;border-radius:999px;border:none;background:linear-gradient(135deg,#1E90FF,#006CE0);color:#FFF;font-family:inherit;font-weight:600;font-size:.96rem;cursor:pointer}
+    .err{display:none;padding:10px 14px;border-radius:10px;background:#FEE2E2;color:#991B1B;font-size:.88rem;margin-bottom:14px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="text-align:center;margin-bottom:20px;">
+      <span class="pill">Restricted Access</span>
+      <h1>Dry Shine <span class="gradient-text">Admin</span></h1>
+      <p style="font-size:.88rem;color:#5C6378;">Authorized Dry Shine administrators only.</p>
+    </div>
+    <form id="adminLoginForm">
+      <div class="group"><label for="adminUsername">Username or Email</label><input type="text" id="adminUsername" autocomplete="username" required /></div>
+      <div class="group"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required /></div>
+      <div id="loginError" class="err"></div>
+      <button type="submit" id="loginBtn" class="btn">Sign In to Dashboard</button>
+    </form>
+    <div style="text-align:center;margin-top:16px;"><a href="/" style="font-size:.86rem;color:#0D6EFD;font-weight:600;text-decoration:none;">← Return to Customer Website</a></div>
+  </div>
+  <script>
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('loginError'), btn = document.getElementById('loginBtn');
+      err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Signing in...';
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: document.getElementById('adminUsername').value.trim(), password: document.getElementById('adminPassword').value })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed.');
+        window.location.href = '/admin';
+      } catch (ex) {
+        err.textContent = ex.message; err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Sign In to Dashboard';
+      }
+    });
+  </script>
+</body>
+</html>
