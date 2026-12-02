@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Dry Shine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rajdhani:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--dark:#0A0A0F;--blue:#1E90FF;--blue-dark:#0D6EFD;--yellow:#FFD400;--wa-green:#1EBE5A;--white:#FFF;--light:#F4F6FA;--text:#11131C;--muted:#5C6378;--border:#E2E7F0;--danger:#EF4444;--r:16px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--text);line-height:1.5;min-height:100vh}
+    h2,h3,.logo-text,.kpi-val{font-family:'Rajdhani',sans-serif;font-weight:700;font-style:italic}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+    .topbar{background:var(--dark);color:#FFF;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .logo-text{font-size:1.55rem}
+    .gradient-text{background:linear-gradient(90deg,var(--blue),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;background:#FFF;border-bottom:1px solid var(--border)}
+    .tab{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:#FFF;font-family:inherit;font-weight:600;font-size:.86rem;cursor:pointer;white-space:nowrap}
+    .tab.active{background:var(--dark);color:var(--yellow);border-color:var(--dark)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:999px;border:none;font-family:inherit;font-weight:600;font-size:.86rem;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--blue),#006CE0);color:#FFF}
+    .btn-yellow{background:var(--yellow);color:var(--dark)}
+    .btn-outline{background:#FFF;border:1.5px solid var(--border);color:var(--text)}
+    .btn-outline-light{background:rgba(255,255,255,.1);color:#FFF;border:1px solid rgba(255,255,255,.22)}
+    .btn-sm{min-height:36px;padding:6px 14px;font-size:.82rem}
+    .btn-block{width:100%}
+    .pill{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap}
+    .pill-blue{background:rgba(30,144,255,.12);color:var(--blue)}
+    .pill-dark{background:rgba(255,255,255,.1);color:var(--yellow)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+    @media(min-width:768px){.kpi-grid{grid-template-columns:repeat(4,1fr)}}
+    .kpi-card,.card{background:#FFF;border-radius:var(--r);padding:18px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(10,10,15,.05)}
+    .kpi-label{font-size:.78rem;color:var(--muted);font-weight:600}
+    .kpi-val{font-size:1.9rem;margin-top:4px}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:700px){.grid-2{grid-template-columns:1fr 1fr}}
+    .services-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:720px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1040px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+    .form-grid{display:grid;gap:14px}
+    .group{display:flex;flex-direction:column;gap:5px}
+    label{font-size:.82rem;font-weight:600}
+    .fc{min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);font-family:inherit;font-size:.9rem;width:100%;background:#FFF}
+    textarea.fc{min-height:82px;resize:vertical}
+    .table-wrap{background:#FFF;border-radius:var(--r);border:1px solid var(--border);overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+    th{background:var(--light);font-weight:700;white-space:nowrap}
+    .st-new{background:#DBEAFE;color:#1D4ED8}.st-confirmed{background:#E0E7FF;color:#4338CA}.st-progress{background:#FEF3C7;color:#B45309}.st-completed{background:#DCFCE7;color:#15803D}.st-cancelled{background:#FEE2E2;color:#B91C1C}
+    .pay-pending{background:#FEF3C7;color:#92400E}.pay-received{background:#DCFCE7;color:#166534}
+    .alert{padding:10px 14px;border-radius:10px;font-size:.88rem;font-weight:500}
+    .alert-error{background:#FEE2E2;color:#991B1B}.alert-success{background:#DCFCE7;color:#166534}
+    .modal-bg{position:fixed;inset:0;background:rgba(10,10,15,.7);z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
+    .modal-bg.open{display:flex}
+    .modal{width:100%;max-width:650px;max-height:90vh;overflow-y:auto;background:#FFF;border-radius:var(--r);padding:22px}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="logo-text">Dry <span class="gradient-text">Shine</span> Admin</span>
+      <span id="adminUserBadge" class="pill pill-dark">Admin</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a href="/" target="_blank" class="btn btn-outline-light btn-sm">View Site</a>
+      <button type="button" id="logoutBtn" class="btn btn-yellow btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" class="tab active" data-tab="overview">Dashboard Overview</button>
+    <button type="button" class="tab" data-tab="orders">Orders</button>
+    <button type="button" class="tab" data-tab="services">Services &amp; Pricing</button>
+    <button type="button" class="tab" data-tab="settings">Business Settings</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-overview">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 style="font-size:1.55rem;">Recent Bookings</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="jumpOrdersBtn">Manage All Orders</button>
+        </div>
+        <div id="recentOrdersPreview"></div>
+      </div>
+    </section>
+
+    <section id="tab-orders" style="display:none;">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="grid-2">
+          <input type="text" id="orderSearchInput" class="fc" placeholder="Search Order ID, name, phone, car, or address..." />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="filterOrderStatus" class="fc" style="flex:1;">
+              <option value="">All Order Statuses</option>
+              <option value="New">New</option><option value="Confirmed">Confirmed</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="filterPaymentStatus" class="fc" style="flex:1;">
+              <option value="">All Payments</option>
+              <option value="Payment Pending">Payment Pending</option><option value="Payment Received">Payment Received</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Vehicle</th><th>Service &amp; Price</th><th>Slot &amp; Address</th><th>Order Status</th><th>Payment</th><th>Action</th></tr></thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-services" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <div><h2 style="font-size:1.7rem;">Services &amp; Pricing</h2><p style="font-size:.86rem;color:var(--muted);">Changes update the customer site immediately.</p></div>
+        <button type="button" id="addServiceBtn" class="btn btn-primary">+ Add Service</button>
+      </div>
+      <div class="services-grid" id="adminServicesGrid"></div>
+    </section>
+
+    <section id="tab-settings" style="display:none;">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <h2 style="font-size:1.65rem;margin-bottom:12px;">Business Settings</h2>
+          <form id="settingsForm" class="form-grid">
+            <div class="grid-2">
+              <div class="group"><label>Business Name</label><input type="text" id="setBusinessName" class="fc" required /></div>
+              <div class="group"><label>Currency Symbol</label><input type="text" id="setCurrency" class="fc" required /></div>
+            </div>
+            <div class="grid-2">
+              <div class="group"><label>WhatsApp Number</label><input type="text" id="setWaNumber" class="fc" required /></div>
+              <div class="group"><label>Phone Number</label><input type="text" id="setPhoneNumber" class="fc" required /></div>
+            </div>
+            <div class="group"><label>Working Hours</label><input type="text" id="setWorkingHours" class="fc" required /></div>
+            <div class="group"><label>Service Area (comma-separated)</label><input type="text" id="setServiceArea" class="fc" required /></div>
+            <div class="group"><label>Business Address</label><input type="text" id="setBusinessAddress" class="fc" required /></div>
+            <div class="group"><label>Business Description</label><textarea id="setDescription" class="fc" required></textarea></div>
+            <div class="grid-2">
+              <div class="group"><label>Instagram URL</label><input type="url" id="setInstagram" class="fc" /></div>
+              <div class="group"><label>Facebook URL</label><input type="url" id="setFacebook" class="fc" /></div>
+            </div>
+            <div class="group"><label>YouTube URL</label><input type="url" id="setYoutube" class="fc" /></div>
+            <div id="settingsMsg" class="alert" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary">Save Business Settings</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.45rem;margin-bottom:12px;">Admin Security</h3>
+          <form id="passwordForm" class="form-grid">
+            <div class="group"><label>Current Password</label><input type="password" id="currPass" class="fc" required /></div>
+            <div class="group"><label>New Password (min 8 chars)</label><input type="password" id="newPass" class="fc" minlength="8" required /></div>
+            <div id="passMsg" class="alert" style="display:none;"></div>
+            <button type="submit" class="btn btn-outline">Update Password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="orderModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="font-size:1.55rem;">Edit Order <span id="editOrdTitle" class="gradient-text"></span></h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeOrderModal">Close</button>
+      </div>
+      <form id="editOrderForm" class="form-grid">
+        <input type="hidden" id="editOrdId" />
+        <div class="grid-2">
+          <div class="group"><label>Order Status</label><select id="editOrdStatus" class="fc"><option value="New">New</option><option value="Confirmed">Confirmed</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option></select></div>
+          <div class="group"><label>Payment Status</label><select id="editOrdPayment" class="fc"><option value="Payment Pending">Payment Pending</option><option value="Payment Received">Payment Received</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="group"><label>Customer Name</label><input type="text" id="editOrdName" class="fc" required /></div>
+          <div class="group"><label>Phone</label><input type="text" id="editOrdPhone" class="fc" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="group"><label>WhatsApp</label><input type="text" id="editOrdWa" class="fc" required /></div>
+          <div class="group"><label>Vehicle Type</label><input type="text" id="editOrdVehType" class="fc" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="group"><label>Vehicle Model</label><input type="text" id="editOrdVehModel" class="fc" required /></div>
+          <div class="group"><label>Service</label><input type="text" id="editOrdService" class="fc" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="group"><label>Price</label><input type="number" step="0.01" min="0" id="editOrdPrice" class="fc" required /></div>
+          <div class="group"><label>Date</label><input type="date" id="editOrdDate" class="fc" required /></div>
+        </div>
+        <div class="group"><label>Time Slot</label><input type="text" id="editOrdTime" class="fc" required /></div>
+        <div class="group"><label>Address</label><textarea id="editOrdAddress" class="fc" required></textarea></div>
+        <div class="group"><label>Notes</label><input type="text" id="editOrdNotes" class="fc" /></div>
+        <div id="editOrdError" class="alert alert-error" style="display:none;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save Order Changes</button>
+          <button type="button" id="deleteOrderBtn" class="btn btn-outline" style="color:var(--danger);border-color:var(--danger);">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="serviceModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="srvModalTitle" style="font-size:1.55rem;">Service</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeServiceModal">Close</button>
+      </div>
+      <form id="serviceForm" class="form-grid">
+        <input type="hidden" id="srvIdInput" />
+        <div class="grid-2">
+          <div class="group"><label>Service Name *</label><input type="text" id="srvNameInput" class="fc" required /></div>
+          <div class="group"><label>Vehicle Type *</label><input type="text" id="srvVehicleInput" class="fc" placeholder="Hatchback / Sedan / SUV" required /></div>
+        </div>
+        <div class="grid-2">
+          <div class="group"><label>Price *</label><input type="number" step="0.01" min="0" id="srvPriceInput" class="fc" required /></div>
+          <div class="group"><label>Duration *</label><input type="text" id="srvDurationInput" class="fc" placeholder="e.g. 45 mins" required /></div>
+        </div>
+        <div class="group"><label>Description *</label><textarea id="srvDescInput" class="fc" required></textarea></div>
+        <div class="grid-2">
+          <div class="group"><label>Included (one per line)</label><textarea id="srvIncludedInput" class="fc"></textarea></div>
+          <div class="group"><label>Not Included (one per line)</label><textarea id="srvNotIncludedInput" class="fc"></textarea></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="srvActiveInput" checked /> Service Enabled</label>
+        <div id="srvFormError" class="alert alert-error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Save Service</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    let currency = '₹', ordersCache = [], servicesCache = [];
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function stClass(s) { if(s==='Confirmed')return'st-confirmed';if(s==='In Progress')return'st-progress';if(s==='Completed')return'st-completed';if(s==='Cancelled')return'st-cancelled';return'st-new'; }
+    async function api(url, opts = {}) {
+      const r = await fetch(url, opts);
+      if (r.status === 401) { window.location.href = '/admin/login'; throw new Error('Unauthorized'); }
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      return d;
+    }
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+      ['overview','orders','services','settings'].forEach((n) => document.getElementById('tab-' + n).style.display = n === name ? 'block' : 'none');
+    }
+    async function loadStats() {
+      const { stats } = await api('/api/admin/stats');
+      const items = [
+        ['Total Orders', stats.total_orders], ['New Orders', stats.new_orders], ['Confirmed Orders', stats.confirmed_orders],
+        ['In-Progress', stats.in_progress_orders], ['Completed', stats.completed_orders], ['Cancelled', stats.cancelled_orders],
+        ['Pending Payments', stats.pending_payments], ['Received Payments', stats.received_payments + ' (' + currency + Number(stats.total_revenue).toFixed(0) + ')']
+      ];
+      document.getElementById('kpiGrid').innerHTML = items.map(([l, v]) => '<div class="kpi-card"><div class="kpi-label">' + esc(l) + '</div><div class="kpi-val">' + esc(v) + '</div></div>').join('');
+    }
+    async function loadOrders() {
+      const q = new URLSearchParams();
+      const s = document.getElementById('orderSearchInput').value.trim();
+      const os = document.getElementById('filterOrderStatus').value;
+      const ps = document.getElementById('filterPaymentStatus').value;
+      if (s) q.set('search', s); if (os) q.set('order_stat
